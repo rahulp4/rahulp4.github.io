@@ -529,3 +529,57 @@ h3 .pro { font-size: .66rem; }
 .anchor-nav a { font-size: .9rem; text-decoration: none; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
 .anchor-nav a:hover { border-color: var(--text-2); }
 .notfound { min-height: 55vh; display: grid; align-content: center; }
+
+
+/* ---------- Video tour (click to load; no YouTube request before play) ---------- */
+.tour { padding-bottom: 0; }
+.video {
+  position: relative; aspect-ratio: 16 / 9; max-width: 960px;
+  border-radius: var(--radius-lg); overflow: hidden; background: var(--navy);
+  border: 1px solid var(--line); box-shadow: var(--shadow);
+}
+.video iframe, .video-play, .video-play img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-play { padding: 0; margin: 0; background: none; cursor: pointer; display: block; }
+.video-play img { object-fit: cover; }
+.video-icon {
+  position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px;
+  display: grid; place-items: center; border-radius: 50%; background: var(--blue); color: #fff;
+  box-shadow: 0 10px 30px -8px rgba(11, 27, 58, .55); transition: transform .15s, background-color .15s;
+}
+.video-icon svg { width: 34px; height: 34px; margin-left: 4px; }
+.video-play:hover .video-icon, .video-play:focus-visible .video-icon { background: var(--blue-press); transform: scale(1.06); }
+.video-play:focus-visible { outline: 3px solid var(--blue); outline-offset: -3px; }
+.video-length {
+  position: absolute; right: 14px; bottom: 14px; padding: .3rem .55rem; border-radius: 6px;
+  background: rgba(11, 27, 58, .82); color: #fff; font-size: .85rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.video-fallback { position: absolute; inset: auto 0 0 0; padding: 1rem; background: rgba(11, 27, 58, .85); color: #fff; text-align: center; }
+.video-note { margin: 1rem 0 0; color: var(--text-2); font-size: var(--step--1); max-width: 960px; }
+@media (max-width: 560px) {
+  .video-icon { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+  .video-icon svg { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .video-icon { transition: none; } }
+
+
+/* ---------- Thanks page (after a Dodo Payments checkout) ---------- */
+.thanks-wrap { max-width: 46rem; }
+.thanks h1 { font-size: var(--step-4); max-width: 18ch; }
+.thanks h2 { font-size: var(--step-2); margin-top: 2.5rem; }
+.key-box { margin: 2rem 0 1.5rem; padding: 1.25rem 1.4rem; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line); }
+.key-label { margin: 0 0 .6rem; font-weight: 600; }
+.key-row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.key-value {
+  flex: 1 1 18rem; min-width: 0; padding: .8rem 1rem; border-radius: var(--radius-sm);
+  background: var(--raised); border: 1px solid var(--line); color: var(--text);
+  font-size: 1.05rem; letter-spacing: .02em; overflow-wrap: anywhere; user-select: all;
+}
+.key-copied { margin: .6rem 0 0; min-height: 1.2em; color: var(--teal-text); font-size: var(--step--1); }
+.key-pending { margin: 2rem 0 1.5rem; padding: 1rem 1.2rem; border-radius: var(--radius); background: var(--surface); }
+.order { margin: 0 0 1rem; display: grid; gap: .5rem; }
+.order div { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; }
+.order dt { color: var(--text-2); }
+.order dd { margin: 0; overflow-wrap: anywhere; }
+.steps-list { padding-left: 1.3rem; }
+.steps-list li { margin-bottom: .6rem; }
+@media (max-width: 560px) { .order div { grid-template-columns: 1fr; gap: .1rem; } }

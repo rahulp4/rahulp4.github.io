@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you – Keevia Pro</title>
-<meta name="description" content="Your Keevia Pro purchase: your licence key and how to turn Pro on.">
-<link rel="canonical" href="https://getkeevia.com/thanks/">
+<meta name="description" content="Your Keevia Pro licence key.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
@@ -15,9 +14,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keevia">
-<meta property="og:title" content="Thank you – Keevia Pro">
-<meta property="og:description" content="Your Keevia Pro purchase: your licence key and how to turn Pro on.">
-<meta property="og:url" content="https://getkeevia.com/thanks/">
+<meta property="og:title" content="Page not found – Keevia">
+<meta property="og:description" content="This page doesn't exist on getkeevia.com.">
+<meta property="og:url" content="https://getkeevia.com/404.html">
 <meta property="og:image" content="https://getkeevia.com/assets/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -38,7 +37,7 @@
     </a>
     <nav id="site-nav" class="nav" aria-label="Main">
       <a href="/#features">Features</a><a href="/#privacy">Privacy</a><a href="/pricing/">Pricing</a><a href="/support/">Support</a>
-      <a class="btn btn-primary nav-cta" href="https://github.com/rahulp4/getkeevia-site/releases/latest/download/Keevia.dmg">Download Keevia free</a>
+      <a class="btn btn-primary nav-cta" href="https://apps.apple.com/app/keevia/id6838347451?mt=12">Get Keevia on the Mac App Store</a>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme">
@@ -48,144 +47,66 @@
       <button class="icon-btn menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <a class="btn btn-primary" href="https://github.com/rahulp4/getkeevia-site/releases/latest/download/Keevia.dmg">Download free</a>
+      <a class="btn btn-primary" href="https://apps.apple.com/app/keevia/id6838347451?mt=12">Get Keevia</a>
     </div>
   </div>
 </header>
 <main id="main">
-<style>
-  .thanks-card { max-width: 46rem; }
-  .thanks-card dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; margin: 1.25rem 0 0; }
-  .thanks-card dt { color: var(--text-2); }
-  .thanks-card dd { margin: 0; overflow-wrap: anywhere; }
-  .key-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-  .licence-key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.05rem; font-weight: 600;
-                 padding: .35rem .6rem; border: 1px dashed var(--line); border-radius: 8px; background: var(--surface);
-                 user-select: all; }
-  .thanks-card ol { margin: .5rem 0 0 1.2rem; }
-  .thanks-card ol li { margin: .35rem 0; }
-  .waiting { color: var(--text-2); }
-  [hidden] { display: none !important; }
-</style>
+<section class="section thanks">
+  <div class="wrap thanks-wrap">
 
-<section class="page-head">
-  <div class="wrap">
-    <h1 id="thanks-title">Thank you for buying Keevia Pro</h1>
-    <p class="lede" id="thanks-lede">Your licence key is on its way to your inbox.</p>
-  </div>
-</section>
+    <div class="thanks-state" data-state="success" hidden>
+      <h1>Thank you for buying Keevia Pro.</h1>
+      <p class="lede">Your payment went through. Here's your licence key.</p>
 
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <!-- Paid -->
-    <div class="box thanks-card" id="paid">
-      <h2 style="font-size:var(--step-2)">Your purchase</h2>
-      <dl>
-        <dt id="name-label" hidden>Name</dt><dd id="name" hidden></dd>
-        <dt>Email</dt><dd id="email">the email address you paid with</dd>
-        <dt>Licence key</dt>
-        <dd>
-          <div class="key-row">
-            <span class="waiting" id="key-waiting">Getting your key…</span>
-            <code class="licence-key" id="key" hidden></code>
-            <button class="btn btn-ghost" type="button" id="copy" hidden>Copy key</button>
-          </div>
-          <p class="small muted" id="key-emailed" style="margin:.4rem 0 0">Your key has also been emailed to <strong id="email-inline">you</strong> by Dodo Payments. If you can't see it, check your spam folder.</p>
-        </dd>
-        <dt id="order-label" hidden>Order</dt><dd id="order" hidden></dd>
+      <div class="key-box" data-show="key" hidden>
+        <p class="key-label" id="key-label">Your licence key</p>
+        <div class="key-row">
+          <code class="key-value" data-field="key" aria-labelledby="key-label"></code>
+          <button class="btn btn-primary key-copy" type="button" data-copy>Copy key</button>
+        </div>
+        <p class="key-copied" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="key-pending" data-show="nokey" hidden>Your licence key is being created and will arrive by email in a few minutes.</p>
+
+      <dl class="order">
+        <div data-show="email" hidden><dt>Key emailed to</dt><dd data-field="email"></dd></div>
+        <div data-show="order" hidden><dt>Order ID</dt><dd><code data-field="order"></code></dd></div>
+        <div><dt>Product</dt><dd>Keevia Pro, one-time purchase, for one Mac at a time</dd></div>
       </dl>
-    </div>
+      <p class="small muted" data-show="email" hidden>The email comes from Dodo Payments, our payment partner. If you can't see it, check your spam or promotions folder.</p>
 
-    <div class="box thanks-card" id="steps" style="margin-top:1.25rem">
-      <h2 style="font-size:var(--step-2)">Turn on Pro</h2>
-      <ol>
-        <li>Don't have Keevia yet? <a href="https://github.com/rahulp4/getkeevia-site/releases/latest/download/Keevia.dmg">Download Keevia.dmg</a>, open it and drag Keevia to Applications.</li>
-        <li>Open Keevia and choose <strong>Keevia &gt; Upgrade to Pro… &gt; Enter Licence Key…</strong></li>
-        <li>Paste your key and choose <strong>Activate</strong>. Pro turns on straight away; this needs internet once.</li>
+      <h2>Unlock Pro in Keevia</h2>
+      <ol class="steps-list">
+        <li>Open Keevia, the version downloaded from getkeevia.com. Licence keys don't work in the Mac App Store version.</li>
+        <li>Choose <strong>Keevia &gt; Upgrade to Pro…</strong>, then <strong>Enter Licence Key…</strong></li>
+        <li>Paste your key and click <strong>Activate</strong>. Your Mac needs internet for this once; after that, Pro works offline.</li>
       </ol>
-      <p class="small muted" style="margin-top:1rem">A key works on one Mac at a time. To move it, choose <strong>Settings &amp; Backup &gt; General &gt; Plan &gt; Deactivate this Mac</strong> on the old Mac first. The key works with Keevia downloaded from this website, not the Mac App Store version.</p>
-      <div class="btn-row" style="margin-top:1rem">
-        <a class="btn btn-primary" href="https://github.com/rahulp4/getkeevia-site/releases/latest/download/Keevia.dmg">Download Keevia</a>
-        <a class="btn btn-ghost" href="/support/#pro">Help with licence keys</a>
-      </div>
+      <p class="muted">The key works on one Mac at a time. To move it to another Mac, choose <strong>Settings &amp; Backup &gt; General &gt; Plan &gt; Deactivate this Mac</strong> on the old one first. Keep your key safe. If you lose it, see <a href="/support/#licence">Support</a>.</p>
     </div>
 
-    <!-- Not paid -->
-    <div class="box thanks-card" id="unpaid" hidden>
-      <h2 style="font-size:var(--step-2)">The payment wasn't completed</h2>
-      <p>No money was taken, or it will be returned automatically by your bank. You can try again; if it keeps failing, email <a href="mailto:rahulp4@yahoo.com">rahulp4@yahoo.com</a>.</p>
-      <div class="btn-row" style="margin-top:1rem">
-        <a class="btn btn-primary" href="https://test.checkout.dodopayments.com/buy/pdt_0Nu4Olp8O3ubx8M2kpHxX?quantity=1&amp;redirect_url=https%3A%2F%2Fgetkeevia.com%2Fthanks%2F">Try again</a>
-        <a class="btn btn-ghost" href="/pricing/">Back to pricing</a>
-      </div>
+    <div class="thanks-state" data-state="processing" hidden>
+      <h1>Your payment is being processed.</h1>
+      <p class="lede">This can take a few minutes. When it's done, your licence key will be emailed to <strong data-field="email">the address you entered at checkout</strong>.</p>
+      <dl class="order"><div data-show="order" hidden><dt>Order ID</dt><dd><code data-field="order"></code></dd></div></dl>
+      <p class="muted">No email within an hour? Contact <a href="/support/#contact">Support</a> with your order ID.</p>
     </div>
 
-    <p style="margin-top:1.5rem">Questions? Email <a href="mailto:rahulp4@yahoo.com">rahulp4@yahoo.com</a>, with your order number if you have it.</p>
+    <div class="thanks-state" data-state="failed" hidden>
+      <h1>Your payment didn't go through.</h1>
+      <p class="lede">You haven't been charged for Keevia Pro. You can try again with the same or a different card.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="https://test.checkout.dodopayments.com/buy/pdt_0Nu4Olp8O3ubx8M2kpHxX?quantity=1&amp;redirect_url=https%3A%2F%2Fgetkeevia.com%2Fthanks%2F">Try again</a><a class="btn btn-ghost" href="/support/#contact">Contact Support</a></div>
+    </div>
+
+    <div class="thanks-state" data-state="none">
+      <h1>Thank you for buying Keevia Pro.</h1>
+      <p class="lede">Your licence key has been emailed to the address you used at checkout.</p>
+      <p class="muted">The email comes from Dodo Payments, our payment partner. Can't find it? See <a href="/support/#licence">how to get your key again</a>.</p>
+    </div>
+
   </div>
 </section>
-
-<script>
-(function () {
-  // Dodo Payments sends the buyer here with ?payment_id=…&status=…&email=…
-  var API = "";
-  var q = new URLSearchParams(location.search);
-  var paymentId = q.get("payment_id") || "";
-  var status = (q.get("status") || "").toLowerCase();
-  var email = q.get("email") || "";
-  function $(id) { return document.getElementById(id); }
-  function show(id, on) { $(id).hidden = !on; }
-
-  if (paymentId) { $("order").textContent = paymentId; show("order", true); show("order-label", true); }
-  if (email) { $("email").textContent = email; $("email-inline").textContent = email; }
-  if (email) {
-    $("thanks-lede").textContent = "Your licence key has been sent to " + email + ".";
-  }
-
-  var failed = status && status !== "succeeded" && status !== "processing";
-  if (failed) {
-    $("thanks-title").textContent = "Payment not completed";
-    $("thanks-lede").textContent = "Your payment didn't go through, so nothing has been charged.";
-    show("paid", false); show("steps", false); show("unpaid", true);
-    return;
-  }
-
-  function noKeyHere() {
-    $("key-waiting").textContent = "Sent to " + (email || "your email") + " — it's in the email from Dodo Payments.";
-  }
-
-  if (!API || !paymentId) { noKeyHere(); return; }
-
-  // The key is created a few seconds after payment: ask again for up to a minute.
-  var tries = 0;
-  function lookUp() {
-    tries += 1;
-    fetch(API + "?payment_id=" + encodeURIComponent(paymentId), { cache: "no-store", referrerPolicy: "no-referrer" })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (d) {
-        if (d.name) { $("name").textContent = d.name; show("name", true); show("name-label", true); }
-        if (d.email) { $("email").textContent = d.email; $("email-inline").textContent = d.email;
-                       $("thanks-lede").textContent = "Your licence key has been sent to " + d.email + "."; }
-        if (d.licenseKey) {
-          $("key").textContent = d.licenseKey;
-          show("key", true); show("copy", true); show("key-waiting", false);
-        } else if (d.pending && tries < 20) {
-          setTimeout(lookUp, 3000);
-        } else {
-          noKeyHere();
-        }
-      })
-      .catch(function () { if (tries < 3) { setTimeout(lookUp, 3000); } else { noKeyHere(); } });
-  }
-  lookUp();
-
-  $("copy").addEventListener("click", function () {
-    var key = $("key").textContent;
-    var done = function () { $("copy").textContent = "Copied"; setTimeout(function () { $("copy").textContent = "Copy key"; }, 2000); };
-    if (navigator.clipboard) { navigator.clipboard.writeText(key).then(done, function () {}); }
-  });
-})();
-</script>
-
 </main>
 <footer class="site-footer">
   <div class="wrap">
@@ -214,5 +135,6 @@
   </div>
 </footer>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/thanks.js" defer></script>
 </body>
 </html>
