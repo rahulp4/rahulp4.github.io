@@ -1,5 +1,4 @@
-// Keevia site: theme toggle, mobile menu, header border on scroll, click-to-load video.
-// No tracking. Nothing loads from YouTube until the visitor presses play.
+// Keevia site: theme toggle, mobile menu, header border on scroll. No tracking, no third parties.
 (function () {
   var root = document.documentElement;
 
@@ -50,32 +49,5 @@
     var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  // Video tour: swap the poster for YouTube's privacy-enhanced player only when asked.
-  var video = document.querySelector(".video[data-video-id]");
-  if (video) {
-    var playVideo = function () {
-      if (video.querySelector("iframe")) return;
-      var id = video.getAttribute("data-video-id");
-      var frame = document.createElement("iframe");
-      frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
-      frame.title = "Keevia tour video";
-      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = "strict-origin-when-cross-origin";
-      video.replaceChildren(frame);
-      frame.focus();
-    };
-    var playBtn = video.querySelector(".video-play");
-    if (playBtn) playBtn.addEventListener("click", playVideo);
-    document.querySelectorAll("[data-play-tour]").forEach(function (link) {
-      link.addEventListener("click", function (e) {
-        e.preventDefault();
-        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        video.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-        playVideo();
-      });
-    });
   }
 })();
