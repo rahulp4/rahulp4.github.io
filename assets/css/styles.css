@@ -586,3 +586,7 @@ h3 .pro { font-size: .66rem; }
 
 /* Keep linked headings (e.g. /terms/#refunds) clear of the sticky header */
 h2[id], section[id] { scroll-margin-top: 5.5rem; }
+
+/* ---------- Download page ---------- */
+.download h1 { font-size: var(--step-4); max-width: 18ch; }
+.download h2 { font-size: var(--step-2); margin-top: 2.5rem; }
