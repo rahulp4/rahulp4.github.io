@@ -583,3 +583,6 @@ h3 .pro { font-size: .66rem; }
 .steps-list { padding-left: 1.3rem; }
 .steps-list li { margin-bottom: .6rem; }
 @media (max-width: 560px) { .order div { grid-template-columns: 1fr; gap: .1rem; } }
+
+/* Keep linked headings (e.g. /terms/#refunds) clear of the sticky header */
+h2[id], section[id] { scroll-margin-top: 5.5rem; }
