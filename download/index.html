@@ -56,7 +56,7 @@
     <h1>Download Keevia for Mac</h1>
     <p class="lede">Free download. Your download starts automatically. If it doesn't, use the button below.</p>
     <div class="btn-row" style="margin:1.5rem 0 .5rem">
-      <a class="btn btn-primary" id="dmg-link" href="https://github.com/rahulp4/rahulp4.github.io/releases/download/v1.0.0-5/Keevia.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Download Keevia.dmg</a>
+      <a class="btn btn-primary" id="dmg-link" data-config-href="dmgUrl" href="https://github.com/rahulp4/keevia-release/releases/latest/download/Keevia.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg> Download Keevia.dmg</a>
       <a class="btn btn-ghost" href="/pricing/">See Free and Pro</a>
     </div>
     <p class="small muted">For Macs with Apple silicon (M1 or later), macOS 14 Sonoma or later. About 310 MB for the search model and 3.4 GB for the chat model are downloaded the first time you use them.</p>
@@ -71,7 +71,7 @@
 
     <h2>Keevia Pro</h2>
     <p>Everything above is free to use. To unlock Pro, <a href="/pricing/">buy a licence key for US$29.99, one-time</a>, then choose <strong>Keevia &gt; Upgrade to Pro… &gt; Enter Licence Key…</strong> in the app.</p>
-    <p class="muted">Prefer the Mac App Store? <a href="https://apps.apple.com/app/keevia/id6838347451?mt=12">Get Keevia on the Mac App Store</a>. Pro there is bought through Apple, and the two kinds of purchase are separate.</p>
+    <p class="muted">Prefer the Mac App Store? <a data-config-href="appStoreUrl" href="https://apps.apple.com/app/keevia/id6838347451?mt=12">Get Keevia on the Mac App Store</a>. Pro there is bought through Apple, and the two kinds of purchase are separate.</p>
   </div>
 </section>
 </main>
@@ -101,6 +101,7 @@
     </div>
   </div>
 </footer>
+<script src="/assets/js/config.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 <script>
   // Start the download once, shortly after the page shows. The button works without this.
