@@ -1,5 +1,15 @@
 // Keevia site: theme toggle, mobile menu, header border on scroll, click-to-load video.
 // No tracking. Nothing loads from YouTube until the visitor presses play.
+// Apply links from /assets/js/config.js (Dodo checkout, DMG, App Store). Each link also keeps
+// its address in the HTML, so it still works if config.js fails to load.
+(function () {
+  var cfg = window.KEEVIA_CONFIG || {};
+  document.querySelectorAll("[data-config-href]").forEach(function (el) {
+    var url = cfg[el.getAttribute("data-config-href")];
+    if (typeof url === "string" && /^https:\/\//.test(url)) el.setAttribute("href", url);
+  });
+})();
+
 (function () {
   var root = document.documentElement;
 
