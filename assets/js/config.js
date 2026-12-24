@@ -14,7 +14,7 @@ window.KEEVIA_CONFIG = {
   // The Keevia.dmg for the website version, from GitHub Releases.
   // Tip: ".../releases/latest/download/Keevia.dmg" always gives the newest release
   // marked "Latest", so you don't need to edit this for each release.
-  dmgUrl: "https://github.com/rahulp4/keevia-release/releases/download/v1.0.0-15/Keevia-v1.0.0-15.dmg",
+  dmgUrl: "https://github.com/rahulp4/keevia-release/releases/download/v1.0.0-16/Keevia-v1.0.0-16.dmg",
 
   // Keevia on the Mac App Store.
   appStoreUrl: "https://apps.apple.com/app/keevia/id6838347451?mt=12",
