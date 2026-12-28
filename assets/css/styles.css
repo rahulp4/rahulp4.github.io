@@ -590,3 +590,14 @@ h2[id], section[id] { scroll-margin-top: 5.5rem; }
 /* ---------- Download page ---------- */
 .download h1 { font-size: var(--step-4); max-width: 18ch; }
 .download h2 { font-size: var(--step-2); margin-top: 2.5rem; }
+
+/* ---------- Acknowledgements ---------- */
+.license-text {
+  white-space: pre-wrap; overflow-wrap: anywhere; margin: 1rem 0 2rem; padding: 1.25rem 1.4rem;
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line);
+  font-size: .85rem; line-height: 1.55; color: var(--text-2); max-width: 80ch;
+}
+.ack-table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: var(--step--1); }
+.ack-table th, .ack-table td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
+.ack-table thead th { color: var(--text-2); font-weight: 600; }
+.license-text--fixed { white-space: pre; overflow-x: auto; max-width: none; font-size: .8rem; }

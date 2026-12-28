@@ -8,6 +8,13 @@
     var url = cfg[el.getAttribute("data-config-href")];
     if (typeof url === "string" && /^https:\/\//.test(url)) el.setAttribute("href", url);
   });
+  // Text values, e.g. data-config-text="licensing.gemma4Commit" on the Acknowledgements page.
+  document.querySelectorAll("[data-config-text]").forEach(function (el) {
+    var value = el.getAttribute("data-config-text").split(".").reduce(function (o, k) {
+      return o && typeof o === "object" ? o[k] : undefined;
+    }, cfg);
+    if (typeof value === "string" && value.trim()) el.textContent = value;
+  });
 })();
 
 (function () {

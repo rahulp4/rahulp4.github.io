@@ -14,9 +14,23 @@ window.KEEVIA_CONFIG = {
   // The Keevia.dmg for the website version, from GitHub Releases.
   // Tip: ".../releases/latest/download/Keevia.dmg" always gives the newest release
   // marked "Latest", so you don't need to edit this for each release.
-  dmgUrl: "https://github.com/rahulp4/keevia-release/releases/download/v1.0.0-39/Keevia-v1.0.0-39.dmg",
+  dmgUrl: "https://github.com/rahulp4/rahulp4.github.io/releases/download/v1.0.0-5/Keevia.dmg",
 
   // Keevia on the Mac App Store.
   appStoreUrl: "https://apps.apple.com/app/keevia/id6838347451?mt=12",
+
+  // Versions shown on the Acknowledgements page (getkeevia.com/acknowledgements/).
+  // Replace each "[...]" with the exact value the current Keevia release uses, and update
+  // them whenever a release changes a model file, llama.cpp or ZIPFoundation.
+  // Both the website and Mac App Store versions use the same models and libraries.
+  licensing: {
+    embeddingGemmaCommit: "[pinned commit of ggml-org/embeddinggemma-2-GGUF]",
+    gemma4Commit:         "[pinned commit of ggml-org/gemma-4-E2B-it-GGUF]",
+    llamaCppCommit:       "[llama.cpp commit compiled into Keevia]",
+    llamaCppCopyright:    "[Copyright line from llama.cpp's LICENSE at that commit, e.g. Copyright (c) 2023-2026 The ggml authors]",
+    llamaCppVendored:     "[Third-party code compiled in with llama.cpp, with its licences, e.g. stb_image (MIT), miniaudio (MIT)]",
+    zipFoundationVersion: "[ZIPFoundation version]",
+    zipFoundationCopyright: "[Copyright line from ZIPFoundation's LICENSE, e.g. Copyright (c) 2017-2025 Thomas Zoechling]",
+  },
 
 };
