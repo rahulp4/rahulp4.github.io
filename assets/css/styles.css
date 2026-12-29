@@ -601,3 +601,4 @@ h2[id], section[id] { scroll-margin-top: 5.5rem; }
 .ack-table th, .ack-table td { text-align: left; vertical-align: top; padding: .7rem .8rem; border-bottom: 1px solid var(--line); }
 .ack-table thead th { color: var(--text-2); font-weight: 600; }
 .license-text--fixed { white-space: pre; overflow-x: auto; max-width: none; font-size: .8rem; }
+.faq details[id] { scroll-margin-top: 96px; }
